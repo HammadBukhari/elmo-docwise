@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { buttonVariants } from "@workspace/ui/components/button";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
+import type { CompareExplainer, FeatureExplainer } from "@/lib/competitors";
 import { SELF_HOST_LINK } from "@/lib/self-host-link";
 
 export function DirectoryBackLink({ label = "AI Visibility Tool Directory" }: { label?: string }) {
@@ -104,6 +105,82 @@ export function DirectorySection({ title, children }: { title?: string; children
 			<div className="mx-auto max-w-6xl px-4 md:px-6">
 				{title ? <h2 className="font-heading mb-8 text-2xl text-zinc-950">{title}</h2> : null}
 				{children}
+			</div>
+		</section>
+	);
+}
+
+function LinkedText({ text }: { text: string }) {
+	const parts = text.split(/(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*)/);
+	return (
+		<>
+			{parts.map((part) => {
+				const bold = part.match(/^\*\*([^*]+)\*\*$/);
+				if (bold) {
+					return (
+						<strong key={part} className="font-semibold text-zinc-950">
+							{bold[1]}
+						</strong>
+					);
+				}
+				const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+				if (!link) return part;
+				const [, label, href] = link;
+				const external = href.startsWith("http");
+				return (
+					<a
+						key={`${href}-${label}`}
+						href={href}
+						{...(external ? { target: "_blank", rel: "noopener noreferrer nofollow" } : {})}
+						className="text-zinc-950 underline underline-offset-2 hover:text-blue-600"
+					>
+						{label}
+					</a>
+				);
+			})}
+		</>
+	);
+}
+
+export function CompareExplainerSection({ explainer }: { explainer: CompareExplainer }) {
+	return (
+		<section className="border-b border-zinc-200 bg-white py-12">
+			<div className="mx-auto max-w-3xl px-4 md:px-6">
+				<h2 className="font-heading text-2xl text-zinc-950">{explainer.heading}</h2>
+				{explainer.paragraphs.map((paragraph) => (
+					<p key={paragraph} className="mt-4 leading-relaxed text-zinc-600">
+						<LinkedText text={paragraph} />
+					</p>
+				))}
+			</div>
+		</section>
+	);
+}
+
+export function FeatureExplainerSections({ explainer }: { explainer: FeatureExplainer }) {
+	return (
+		<section className="border-b border-zinc-200 bg-white py-12">
+			<div className="mx-auto max-w-3xl space-y-10 px-4 md:px-6">
+				{explainer.sections.map((section) => (
+					<div key={section.heading}>
+						<h2 className="font-heading text-2xl text-zinc-950">{section.heading}</h2>
+						{section.blocks.map((block) =>
+							typeof block === "string" ? (
+								<p key={block} className="mt-4 leading-relaxed text-zinc-600">
+									<LinkedText text={block} />
+								</p>
+							) : (
+								<ul key={block.join()} className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-zinc-600">
+									{block.map((item) => (
+										<li key={item}>
+											<LinkedText text={item} />
+										</li>
+									))}
+								</ul>
+							),
+						)}
+					</div>
+				))}
 			</div>
 		</section>
 	);

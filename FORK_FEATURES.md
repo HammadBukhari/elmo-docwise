@@ -6,7 +6,7 @@ This feature sets the search country for all tracked prompts of a brand. The wor
 
 | Setting | Search country |
 | --- | --- |
-| No override | United Kingdom (`GB`) |
+| No override | Prompt country, then brand country. The default is the United Kingdom (`GB`). |
 | `GB` | United Kingdom |
 | `CA` | Canada |
 
@@ -20,7 +20,7 @@ Set `BRAND_SEARCH_COUNTRIES` in Dokploy Environment. Use a JSON object with bran
 BRAND_SEARCH_COUNTRIES={"example-brand-id":"CA"}
 ```
 
-All other brands use the UK. Use an empty value or `{}` to keep every brand in the UK. Only `GB` and `CA` are accepted. The worker rejects invalid JSON, invalid country codes, and brand IDs with surrounding spaces at startup.
+An override has priority over the prompt and brand settings. Use an empty value or `{}` to use the settings in Elmo. Only `GB` and `CA` are accepted. The worker rejects invalid JSON, invalid country codes, and brand IDs with surrounding spaces at startup.
 
 A deployment can also use a separate file that contains only `BRAND_SEARCH_COUNTRIES`. This method keeps provider keys and other secrets in the existing service environment.
 
@@ -39,9 +39,9 @@ To start Canada tracking:
 4. Deploy the service to apply the setting.
 5. Check the worker logs, then enable tracking for the brand.
 
-Set the country before the first tracking run. A country change applies to future runs. It does not replace saved results. The results do not have a separate country field, so use a separate brand when you need to keep two countries apart.
+Set the country before the first tracking run. A country change applies to future runs. It does not replace saved results. New runs record the country if the provider supports it.
 
-The worker sends each prompt as written. This feature has no language selector. It does not change one-off reports or onboarding research.
+The worker sends each prompt as written. The country override does not change the prompt language. It does not change one-off reports or onboarding research.
 
 ### Verification and Maintenance
 
@@ -49,4 +49,4 @@ The worker tests check UK defaults and exact brand ID matching. They check Canad
 
 Before you enable a target for Canada, confirm that `CA` is in Cloro's model-specific [country list](https://cloro.dev/docs/api-reference/endpoint/countries). Coverage can differ by engine.
 
-This is a local fork feature. Keep it when you merge upstream `main`. Recheck the worker dispatch and Cloro request tests after an upstream provider change. No database migration is required for this feature.
+This is a local fork feature. Keep it when you merge upstream `main`. Recheck the worker dispatch and Cloro request tests after an upstream provider change. Keep the brand country in Elmo equal to the override so that the dashboard shows the correct country.

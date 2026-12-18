@@ -2,17 +2,20 @@ import { Badge } from "@workspace/ui/components/badge";
 import { ExternalLink } from "lucide-react";
 import {
 	CATEGORY_LABELS,
+	type CompareExplainer,
 	type Competitor,
 	ELMO_FEATURES,
+	elmoDeclines,
 	FEATURE_CATEGORIES,
 	type FeatureKey,
 } from "@/lib/competitors";
+import { CompareExplainerSection } from "./directory-shell";
 import { FeatureMark } from "./feature-mark";
 
-function Cell({ on, highlight }: { on: boolean; highlight?: boolean }) {
+function Cell({ on, declined, highlight }: { on: boolean; declined?: boolean; highlight?: boolean }) {
 	return (
 		<td className={`px-4 py-3 text-center ${highlight ? "bg-blue-50" : ""}`}>
-			<FeatureMark has={on} />
+			<FeatureMark has={on} declined={declined} />
 		</td>
 	);
 }
@@ -56,7 +59,7 @@ function ToolSummary({
 	);
 }
 
-export function PairComparison({ a, b }: { a: Competitor; b: Competitor }) {
+export function PairComparison({ a, b, explainer }: { a: Competitor; b: Competitor; explainer?: CompareExplainer }) {
 	return (
 		<>
 			{/* Quick summary: A, B, Elmo */}
@@ -93,6 +96,8 @@ export function PairComparison({ a, b }: { a: Competitor; b: Competitor }) {
 				</div>
 			</section>
 
+			{explainer ? <CompareExplainerSection explainer={explainer} /> : null}
+
 			{/* 3-way feature table */}
 			<section className="border-b border-zinc-200 bg-white py-12">
 				<div className="mx-auto max-w-6xl px-4 md:px-6">
@@ -127,7 +132,7 @@ export function PairComparison({ a, b }: { a: Competitor; b: Competitor }) {
 												<td className="py-3 pr-4 text-sm text-zinc-600">{featureDef.label}</td>
 												<Cell on={a.features[k] ?? false} />
 												<Cell on={b.features[k] ?? false} />
-												<Cell on={elmo} highlight={elmo} />
+												<Cell on={elmo} declined={elmoDeclines(k)} highlight={elmo} />
 											</tr>
 										);
 									}),

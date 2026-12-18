@@ -20,6 +20,8 @@ export function ogMeta({
 	description,
 	path,
 	image,
+	imageWidth = 1200,
+	imageHeight = 630,
 	type = "website",
 	label,
 }: {
@@ -27,6 +29,8 @@ export function ogMeta({
 	description: string;
 	path: string;
 	image?: string;
+	imageWidth?: number;
+	imageHeight?: number;
 	type?: "website" | "article";
 	/** Section shown on the generated share image, e.g. "Blog". Ignored when `image` is given. */
 	label?: string;
@@ -43,8 +47,8 @@ export function ogMeta({
 		{ property: "og:type", content: type },
 		{ property: "og:locale", content: "en_US" },
 		{ property: "og:image", content: absoluteImage },
-		{ property: "og:image:width", content: "1200" },
-		{ property: "og:image:height", content: "630" },
+		{ property: "og:image:width", content: String(imageWidth) },
+		{ property: "og:image:height", content: String(imageHeight) },
 		{ property: "og:image:alt", content: title },
 		{ name: "twitter:card", content: "summary_large_image" },
 		{ name: "twitter:title", content: title },
@@ -90,6 +94,10 @@ export function organizationJsonLd() {
 			"https://stackshare.io/elmo-mp4ocwtq",
 			"https://x.com/tryelmo",
 			"https://www.linkedin.com/company/elmohq",
+			"https://www.tiktok.com/@elmohq",
+			"https://www.instagram.com/tryelmo",
+			"https://www.facebook.com/tryelmo",
+			"https://www.youtube.com/@TryElmo",
 			"https://discord.gg/s24nubCtKz",
 			"https://www.producthunt.com/products/elmo",
 			"https://www.crunchbase.com/organization/elmo-14db",
@@ -132,6 +140,14 @@ export function organizationJsonLd() {
 			"@type": "Organization",
 			name: "Blue Whale Software, LLC",
 			url: "https://bluewhale.dev",
+			address: {
+				"@type": "PostalAddress",
+				streetAddress: "2108 N St Ste 4414",
+				addressLocality: "Sacramento",
+				addressRegion: "CA",
+				postalCode: "95816",
+				addressCountry: "US",
+			},
 		},
 	});
 }
@@ -203,12 +219,14 @@ export function blogPostingJsonLd({
 	datePublished,
 	dateModified,
 	authorName,
+	image,
 }: {
 	title: string;
 	description: string;
 	path: string;
 	datePublished: string;
 	dateModified?: string;
+	image?: string;
 	/** A real person's name. Omit for AI-generated posts — the org is credited. */
 	authorName?: string;
 }) {
@@ -219,6 +237,7 @@ export function blogPostingJsonLd({
 		url: canonicalUrl(path),
 		datePublished,
 		...(dateModified ? { dateModified } : {}),
+		...(image ? { image } : {}),
 		author: authorName
 			? { "@type": "Person", name: authorName }
 			: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },

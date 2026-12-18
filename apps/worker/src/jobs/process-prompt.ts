@@ -1,11 +1,12 @@
 import * as Sentry from "@sentry/node";
 import type { Entitlements } from "@workspace/config/entitlements";
+import { resolveMarket } from "@workspace/config/markets";
 import { parseScrapeTargets } from "@workspace/config/scrape-targets";
 import { getDefaultDelayHours } from "@workspace/lib/constants";
 import { db } from "@workspace/lib/db/db";
 import { type Brand, brands, promptRuns, prompts, usageEvents } from "@workspace/lib/db/schema";
 import { getOrgEntitlements } from "@workspace/lib/entitlements";
-import { getProvider, type ModelConfig, type Provider } from "@workspace/lib/providers";
+import { getProvider, type ModelConfig, type Provider, sentCountry } from "@workspace/lib/providers";
 import { PROCESS_PROMPT_QUEUE, PROMPT_JOB_OPTIONS, promptSingletonKey } from "@workspace/lib/queues/prompt-jobs";
 import {
 	afterPromptCycle,
@@ -24,7 +25,7 @@ import { estimateRunCostUsd } from "@workspace/lib/usage";
 import { and, eq, gt, sql } from "drizzle-orm";
 import type { Job } from "pg-boss";
 import { getBoss } from "../boss";
-import { runBrandTarget } from "../brand-search-country";
+import { brandSearchCountry, runBrandTarget } from "../brand-search-country";
 import { trackWorkerEvent } from "../telemetry";
 import { DERIVE_PRIORITY, sendDeriveRuns } from "./derive-runs";
 
@@ -106,8 +107,8 @@ async function resolvePlanForPrompt(
 		defaultDelayHours: getDefaultDelayHours(),
 		entitlements,
 		orgPrompts,
-		brand: { enabledModels: brand.enabledModels, delayOverrideHours: brand.delayOverrideHours },
-		prompts: [{ id: prompt.id, premiumModels: prompt.premiumModels }],
+		brand,
+		prompts: [prompt],
 	});
 	const plan = plans.get(prompt.id) ?? { targets: [], rescheduleHours: null };
 	return { plan, entitlements };
@@ -121,7 +122,7 @@ async function getLastRunsByTargetKey(promptId: string, maxIntervalHours: number
 			model: promptRuns.model,
 			provider: promptRuns.provider,
 			webSearchEnabled: promptRuns.webSearchEnabled,
-			lastRunAt: sql<Date>`MAX(${promptRuns.createdAt})`.as("last_run_at"),
+			lastRunAt: sql<string>`MAX(${promptRuns.createdAt})`.as("last_run_at"),
 		})
 		.from(promptRuns)
 		.where(and(eq(promptRuns.promptId, promptId), gt(promptRuns.createdAt, windowStart)))
@@ -181,6 +182,7 @@ async function recordUsageEvent(input: {
 async function runModelIteration({
 	promptId,
 	promptValue,
+	country,
 	brand,
 	config,
 	providerImpl,
@@ -188,6 +190,7 @@ async function runModelIteration({
 }: {
 	promptId: string;
 	promptValue: string;
+	country: string;
 	brand: Brand;
 	config: ModelConfig;
 	providerImpl: Provider;
@@ -196,7 +199,7 @@ async function runModelIteration({
 	const logPrefix = `[${config.model}_${runIndex}]`;
 
 	try {
-		const result = await runBrandTarget(brand.id, promptValue, config, providerImpl);
+		const result = await runBrandTarget(brand.id, promptValue, config, providerImpl, country);
 
 		// `webQueries` is stored exactly as the provider reported it — engines do
 		// sometimes genuinely search the prompt verbatim, and that's real data. The
@@ -217,6 +220,7 @@ async function runModelIteration({
 				provider: config.provider,
 				version: recordedVersion,
 				webSearchEnabled: config.webSearch,
+				country: sentCountry(config, country),
 				rawOutput,
 				webQueries,
 			})
@@ -321,12 +325,14 @@ async function runCycle(
 	targets: TargetPlan[],
 ): Promise<{ attempted: number; succeeded: number }> {
 	const { prompt, brand } = context;
+	const country = brandSearchCountry(brand.id, resolveMarket(prompt, brand).country);
 	const runPromises = targets.flatMap((target) => {
 		const providerImpl = getProvider(target.config.provider);
 		return Array.from({ length: target.replication }, (_, i) =>
 			runModelIteration({
 				promptId: prompt.id,
 				promptValue: prompt.value,
+				country,
 				brand,
 				config: target.config,
 				providerImpl,

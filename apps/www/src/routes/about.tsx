@@ -56,12 +56,13 @@ const ELMO_LINKS = [
 	{ label: "LinkedIn", href: "https://www.linkedin.com/company/elmohq" },
 	{ label: "GitHub", href: GITHUB_URL },
 	{ label: "Discord", href: DISCORD_URL },
+	{ label: "G2", href: "https://www.g2.com/products/blue-whale-software-llc-elmo/reviews" },
 ];
 
 const services = [
 	{
 		title: "AI search visibility tracking",
-		body: "Elmo runs the prompts your buyers ask across ChatGPT, Google AI Overviews, Google AI Mode, Perplexity, Gemini, Copilot, Claude, and more on a schedule. Each prompt gets a visibility score for how often your brand appears, so you can see where you show up and where you don't.",
+		body: "Elmo runs the prompts your buyers ask across ChatGPT, Google AI Overviews, Google AI Mode, Perplexity, Gemini, Claude, and more on a schedule. Each prompt gets a visibility score for how often your brand appears, so you can see where you show up and where you don't.",
 	},
 	{
 		title: "Citation analysis",
@@ -92,7 +93,7 @@ const differentiators = [
 	},
 	{
 		title: `Public, self-serve pricing from $${CLOUD_ENTRY_PRICE_USD}/mo`,
-		body: `Elmo Cloud plans are listed publicly at $${starter.monthlyPriceUsd}, $${basic.monthlyPriceUsd}, $${pro.monthlyPriceUsd}, and $${business.monthlyPriceUsd} a month, and you can sign up without a sales call. Profound's pricing page lists a free trial and an Enterprise plan quoted by sales.`,
+		body: `Elmo Cloud plans are listed publicly at $${starter.monthlyPriceUsd}, $${basic.monthlyPriceUsd}, $${pro.monthlyPriceUsd}, and $${business.monthlyPriceUsd} a month, and you can sign up without a sales call. Profound's pricing page lists only an Enterprise plan quoted by sales after a demo.`,
 	},
 	{
 		title: "Month-to-month billing",
@@ -104,7 +105,7 @@ const differentiators = [
 	},
 	{
 		title: "Real interfaces, not API approximations",
-		body: "Consumer products like ChatGPT, Google AI Mode, and Perplexity are scraped from the same interface your buyers use. API-only tools measure a different model configuration than the one people actually see.",
+		body: "Consumer products like ChatGPT, Google AI Mode, and Gemini are scraped from the same interface your buyers use. API-only tools measure a different model configuration than the one people actually see.",
 	},
 	{
 		title: "Unlimited seats, API, and MCP on every plan",
@@ -219,7 +220,7 @@ function AboutPage() {
 			detail: `Live chat, email (${SUPPORT_EMAIL}), video calls, Discord, and GitHub issues`,
 		},
 		{ term: "Notable Users", detail: NOTABLE_USERS.join(", ") },
-		{ term: "Organizations Served", detail: "250+" },
+		{ term: "Organizations Served", detail: "300+" },
 		{
 			term: "Open-Source Adoption",
 			detail:
@@ -230,7 +231,7 @@ function AboutPage() {
 		{
 			term: "Platforms Tracked",
 			detail:
-				"ChatGPT, Google AI Overviews, Google AI Mode, Gemini, Perplexity, Microsoft Copilot, Claude, Grok, Mistral, DeepSeek, Qwen, Kimi",
+				"ChatGPT, Google AI Overviews, Google AI Mode, Gemini, Bing AI Mode, Perplexity, Claude, Grok, Mistral, DeepSeek, Qwen, Kimi",
 		},
 		{ term: "Competitors", detail: "Profound, Peec AI, Otterly.AI, Scrunch, Semrush AI Toolkit" },
 		{ term: "Social", detail: <LinkList links={ELMO_LINKS} /> },

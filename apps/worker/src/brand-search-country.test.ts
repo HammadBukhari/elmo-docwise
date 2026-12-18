@@ -49,6 +49,12 @@ describe("brand search country", () => {
 		expect(brandSearchCountry("brand-one-new")).toBe("GB");
 	});
 
+	it("uses the selected market unless the brand has a country override", () => {
+		vi.stubEnv("BRAND_SEARCH_COUNTRIES", '{"brand-one":"CA"}');
+		expect(brandSearchCountry("brand-one", "US")).toBe("CA");
+		expect(brandSearchCountry("brand-two", "DE")).toBe("DE");
+	});
+
 	it.each([
 		"{",
 		"null",
@@ -117,6 +123,7 @@ describe("brand search country", () => {
 		expect(run).toHaveBeenCalledWith("chatgpt", "Example question", {
 			webSearch: true,
 			version: "example/model",
+			country: "GB",
 		});
 	});
 });

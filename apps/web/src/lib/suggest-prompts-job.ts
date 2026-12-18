@@ -14,9 +14,7 @@ const WINDOW_MS = 24 * 60 * 60 * 1000;
 const GENERIC_FAILURE = "Couldn't suggest prompts. Please try again.";
 
 export type PromptSuggestionsStatus =
-	| { status: "pending" }
-	| { status: "done"; prompts: OnboardingPrompt[] }
-	| { status: "failed"; error: string };
+	{ status: "pending" } | { status: "done"; prompts: OnboardingPrompt[] } | { status: "failed"; error: string };
 
 export interface PromptSuggestionsInput {
 	brandId: string;
@@ -74,6 +72,7 @@ export async function enqueuePromptSuggestions(input: PromptSuggestionsInput): P
 		existingTags: [...new Set(brandPrompts.flatMap((p) => p.tags ?? []))].sort(),
 		competitors: brandCompetitors.map((c) => c.name),
 		count: SUGGESTIONS_PER_RUN,
+		market: { country: brand.country, language: brand.language },
 	});
 
 	return { remaining: PROMPT_SUGGESTION_RUNS_PER_DAY - used - 1 };

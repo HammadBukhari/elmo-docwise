@@ -118,7 +118,7 @@ export const productFeatures: ProductFeature[] = [
 		why: [
 			{
 				name: "The real apps, not just APIs",
-				text: "ChatGPT, Google AI Overviews, AI Mode, Gemini, Perplexity, and Copilot are scraped from the interfaces your customers use, with direct APIs for everything else.",
+				text: "ChatGPT, Google AI Overviews, AI Mode, Gemini, and Bing AI Mode are scraped from the interfaces your customers use, with direct APIs for everything else.",
 			},
 			{
 				name: "Open methodology",
@@ -139,6 +139,7 @@ export const productFeatures: ProductFeature[] = [
 			},
 			{ kind: "Blog", title: "How often should you run AEO prompt tracking?", href: "/blog/ai-prompt-tracking" },
 			{ kind: "Glossary", title: "Visibility score", href: "/glossary/visibility-score" },
+			{ kind: "Docs", title: "Elmo documentation", href: "/docs" },
 		],
 		directoryFeatures: ["visibilityScore", "multiLlmTracking"],
 		related: ["share-of-voice", "multi-engine-tracking", "prompt-tracking"],
@@ -948,6 +949,7 @@ export const productFeatures: ProductFeature[] = [
 		],
 		docs: { title: "API reference", href: "/docs/api" },
 		guides: [
+			{ kind: "Docs", title: "Elmo documentation", href: "/docs" },
 			{ kind: "Docs", title: "MCP server", href: "/docs/api/mcp" },
 			{ kind: "Docs", title: "TypeScript and Python SDKs", href: "/docs/api/sdks" },
 			{ kind: "Docs", title: "The aeo skill", href: "/docs/api/skill" },
@@ -980,15 +982,15 @@ export const productFeatures: ProductFeature[] = [
 	},
 	{
 		slug: "multi-engine-tracking",
-		updated: "2026-10-27",
+		updated: "2026-12-14",
 		name: "AI engines",
 		title: "Track your brand across every AI engine",
 		metaTitle: "Multi-Engine AI Visibility Tracking: ChatGPT, AI Overviews, Gemini & More · Elmo",
 		metaDescription:
-			"Track your brand in ChatGPT, Google AI Overviews, AI Mode, Gemini, Perplexity, and Copilot from the real apps, plus Claude, Grok, Mistral, and any OpenRouter model.",
-		lede: "Most AI search happens in ChatGPT and Google, and neither offers a public API for its consumer answers. Elmo scrapes ChatGPT, Google AI Overviews, AI Mode, Gemini, Perplexity, and Copilot from the interfaces your customers use, and calls Claude, Mistral, Grok, and any OpenRouter model directly.",
+			"Track your brand in ChatGPT, Google AI Overviews, AI Mode, Gemini, Bing AI Mode, and Meta AI from the real apps, plus Claude, Grok, Perplexity, and any OpenRouter model.",
+		lede: "Most AI search happens in ChatGPT and Google, and neither offers a public API for its consumer answers. Elmo scrapes ChatGPT, Google AI Overviews, AI Mode, Gemini, Bing AI Mode, and Meta AI from the interfaces your customers use, and calls Claude, Mistral, Grok, Perplexity, and any OpenRouter model directly.",
 		summary:
-			"ChatGPT, Google AI Overviews, AI Mode, Gemini, Perplexity, and Copilot from the real apps, plus any model by API.",
+			"ChatGPT, Google AI Overviews, AI Mode, Gemini, Bing AI Mode, and Meta AI from the real apps, plus any model by API.",
 		graphic: "engines",
 		steps: [
 			{
@@ -1007,12 +1009,12 @@ export const productFeatures: ProductFeature[] = [
 		metrics: [
 			{
 				term: "Scraped from the real interface",
-				definition: "ChatGPT, Google AI Overviews, Google AI Mode, Gemini, Perplexity, and Copilot.",
+				definition: "ChatGPT, Google AI Overviews, Google AI Mode, Gemini, Bing AI Mode, and Meta AI.",
 			},
 			{
 				term: "Direct model APIs",
 				definition:
-					"Claude, OpenAI, and Mistral models, and any model on OpenRouter, like Grok, DeepSeek, Kimi, or Perplexity Sonar, with or without web search.",
+					"Claude, OpenAI, Gemini, Mistral, and Z.ai GLM models, and any model on OpenRouter, like Grok, DeepSeek, Kimi, or Perplexity Sonar, with or without web search.",
 			},
 			{
 				term: "Scraping providers",
@@ -1026,7 +1028,7 @@ export const productFeatures: ProductFeature[] = [
 		],
 		useCases: [
 			"Compare how ChatGPT and Google AI Overviews treat your brand, since they often disagree.",
-			"Add an engine your audience uses, like Copilot for enterprise buyers, without switching tools.",
+			"Add an engine your audience uses, like Bing AI Mode for enterprise buyers, without switching tools.",
 			"Track a specific model version alongside the consumer app to see how much they differ.",
 		],
 		why: [
@@ -1060,7 +1062,7 @@ export const productFeatures: ProductFeature[] = [
 			{
 				question: "Which AI engines does Elmo track?",
 				answer:
-					"ChatGPT, Google AI Overviews, Google AI Mode, Gemini, Perplexity, and Copilot are scraped from their real interfaces. Claude, Mistral, and OpenAI models are called through their APIs, and any OpenRouter model, including Grok, DeepSeek, and Kimi, can be added.",
+					"ChatGPT, Google AI Overviews, Google AI Mode, Gemini, and Bing AI Mode are scraped from their real interfaces. Claude, Mistral, and OpenAI models are called through their APIs, and any OpenRouter model, including Grok, Perplexity Sonar, DeepSeek, and Kimi, can be added.",
 			},
 			{
 				question: "Why scrape instead of using the API?",

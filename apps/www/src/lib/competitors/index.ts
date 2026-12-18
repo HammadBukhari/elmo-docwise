@@ -1,4 +1,10 @@
-export { getComparisonFaqs, getComparisonVerdict, getSoundbite } from "./content";
+export {
+	getComparisonFaqs,
+	getComparisonVerdict,
+	getCopilotRisk,
+	getSoundbite,
+	tracksCopilot,
+} from "./content";
 
 export {
 	competitors,
@@ -15,6 +21,7 @@ export {
 	compareSetSlug,
 	compareSets,
 	competitorsWithOwnPages,
+	directoryCompetitors,
 	FEATURE_SLUGS,
 	featurePhrase,
 	formatFateDate,
@@ -27,8 +34,10 @@ export {
 	getCategoryFaqs,
 	getCategoryVerdict,
 	getCompareEntry,
+	getCompareExplainer,
 	getCompareFaqs,
 	getCompareVerdict,
+	getFeatureExplainer,
 	getFeatureFaqs,
 	getFeatureKeyBySlug,
 	getFeatureVerdict,
@@ -40,6 +49,7 @@ export {
 	indexableFeatureKeys,
 	indexedCompetitors,
 	isIndexed,
+	isMostReplaced,
 	lastChecked,
 	MIN_TOOLS_FOR_FEATURE_PAGE,
 	openSourceTools,
@@ -48,10 +58,14 @@ export {
 } from "./directory";
 export {
 	CATEGORY_LABELS,
+	type CompareExplainer,
 	type Competitor,
 	type CompetitorCategory,
+	ELMO_DECLINED_FEATURES,
 	ELMO_FEATURES,
+	elmoDeclines,
 	FEATURE_CATEGORIES,
+	type FeatureExplainer,
 	type FeatureKey,
 	getFeatureLabel,
 	getFeaturePhrase,

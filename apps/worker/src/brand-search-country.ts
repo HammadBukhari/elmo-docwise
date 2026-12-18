@@ -1,6 +1,6 @@
-import type { ModelConfig, Provider, ProviderOptions } from "@workspace/lib/providers";
+import { countryToSend, type ModelConfig, type Provider } from "@workspace/lib/providers";
 
-type SearchCountry = NonNullable<ProviderOptions["country"]>;
+type SearchCountry = "GB" | "CA";
 
 export function readBrandSearchCountries(raw = process.env.BRAND_SEARCH_COUNTRIES): ReadonlyMap<string, SearchCountry> {
 	if (!raw?.trim()) return new Map();
@@ -26,18 +26,23 @@ export function readBrandSearchCountries(raw = process.env.BRAND_SEARCH_COUNTRIE
 	return countries;
 }
 
-export function brandSearchCountry(brandId: string): SearchCountry {
-	return readBrandSearchCountries().get(brandId) ?? "GB";
+export function brandSearchCountry(brandId: string, fallback = "GB"): string {
+	return readBrandSearchCountries().get(brandId) ?? fallback;
 }
 
-export async function runBrandTarget(brandId: string, prompt: string, config: ModelConfig, provider: Provider) {
-	const country = brandSearchCountry(brandId);
+export async function runBrandTarget(
+	brandId: string,
+	prompt: string,
+	config: ModelConfig,
+	provider: Provider,
+	country = brandSearchCountry(brandId),
+) {
 	if (country === "CA" && config.provider !== "cloro") {
 		throw new Error(`Canada tracking requires Cloro. The ${config.provider} target was not called.`);
 	}
 	return provider.run(config.model, prompt, {
 		webSearch: config.webSearch,
 		version: config.version,
-		...(config.provider === "cloro" ? { country } : {}),
+		country: countryToSend(config, country),
 	});
 }
