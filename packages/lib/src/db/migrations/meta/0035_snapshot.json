@@ -216,7 +216,7 @@
           "type": "text",
           "primaryKey": false,
           "notNull": true,
-          "default": "'GB'"
+          "default": "'US'"
         },
         "language": {
           "name": "language",

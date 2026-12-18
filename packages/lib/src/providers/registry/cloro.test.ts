@@ -124,7 +124,7 @@ describe("cloro provider", () => {
 			taskType: "CHATGPT",
 			payload: {
 				prompt: "What is a well-reviewed speaker?",
-				country: "GB",
+				country: "US",
 				include: { markdown: true, searchQueries: true },
 				legacy: true,
 			},
@@ -159,7 +159,7 @@ describe("cloro provider", () => {
 			taskType: "GOOGLE",
 			payload: {
 				query: "best running shoes for beginners",
-				country: "GB",
+				country: "US",
 				include: { aioverview: { markdown: true } },
 			},
 		});
@@ -248,7 +248,7 @@ describe("cloro provider", () => {
 		expect(fetchMock).toHaveBeenCalledTimes(4);
 		expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({
 			taskType: "GEMINI",
-			payload: { prompt: "What is a well-reviewed speaker?", country: "GB", include: { markdown: true } },
+			payload: { prompt: "What is a well-reviewed speaker?", country: "US", include: { markdown: true } },
 		});
 		expect(stored(result).textContent).toContain("Sonos Era 300");
 	});

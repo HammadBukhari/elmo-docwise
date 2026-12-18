@@ -6,7 +6,7 @@ import { getDefaultDelayHours } from "@workspace/lib/constants";
 import { db } from "@workspace/lib/db/db";
 import { type Brand, brands, promptRuns, prompts, usageEvents } from "@workspace/lib/db/schema";
 import { getOrgEntitlements } from "@workspace/lib/entitlements";
-import { getProvider, type ModelConfig, type Provider, sentCountry } from "@workspace/lib/providers";
+import { countryToSend, getProvider, type ModelConfig, type Provider, sentCountry } from "@workspace/lib/providers";
 import { PROCESS_PROMPT_QUEUE, PROMPT_JOB_OPTIONS, promptSingletonKey } from "@workspace/lib/queues/prompt-jobs";
 import {
 	afterPromptCycle,
@@ -25,7 +25,6 @@ import { estimateRunCostUsd } from "@workspace/lib/usage";
 import { and, eq, gt, sql } from "drizzle-orm";
 import type { Job } from "pg-boss";
 import { getBoss } from "../boss";
-import { brandSearchCountry, runBrandTarget } from "../brand-search-country";
 import { trackWorkerEvent } from "../telemetry";
 import { DERIVE_PRIORITY, sendDeriveRuns } from "./derive-runs";
 
@@ -199,7 +198,11 @@ async function runModelIteration({
 	const logPrefix = `[${config.model}_${runIndex}]`;
 
 	try {
-		const result = await runBrandTarget(brand.id, promptValue, config, providerImpl, country);
+		const result = await providerImpl.run(config.model, promptValue, {
+			webSearch: config.webSearch,
+			version: config.version,
+			country: countryToSend(config, country),
+		});
 
 		// `webQueries` is stored exactly as the provider reported it — engines do
 		// sometimes genuinely search the prompt verbatim, and that's real data. The
@@ -325,7 +328,7 @@ async function runCycle(
 	targets: TargetPlan[],
 ): Promise<{ attempted: number; succeeded: number }> {
 	const { prompt, brand } = context;
-	const country = brandSearchCountry(brand.id, resolveMarket(prompt, brand).country);
+	const { country } = resolveMarket(prompt, brand);
 	const runPromises = targets.flatMap((target) => {
 		const providerImpl = getProvider(target.config.provider);
 		return Array.from({ length: target.replication }, (_, i) =>

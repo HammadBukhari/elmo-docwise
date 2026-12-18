@@ -41,7 +41,7 @@ export const brands = pgTable(
 		onboarded: boolean("onboarded").default(false).notNull(),
 		delayOverrideHours: integer("delay_override_hours"),
 		enabledModels: text("enabled_models").array(),
-		country: text("country").notNull().default("GB"),
+		country: text("country").notNull().default("US"),
 		language: text("language").notNull().default("en"),
 		/**
 		 * Analysis name -> the stamp this brand's run history was last reprocessed to.

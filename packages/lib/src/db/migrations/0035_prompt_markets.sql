@@ -9,7 +9,7 @@ CREATE TABLE "prompt_translations" (
 );
 --> statement-breakpoint
 ALTER TABLE "prompt_translations" ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
-ALTER TABLE "brands" ADD COLUMN "country" text DEFAULT 'GB' NOT NULL;--> statement-breakpoint
+ALTER TABLE "brands" ADD COLUMN "country" text DEFAULT 'US' NOT NULL;--> statement-breakpoint
 ALTER TABLE "brands" ADD COLUMN "language" text DEFAULT 'en' NOT NULL;--> statement-breakpoint
 ALTER TABLE "prompt_runs" ADD COLUMN "country" text;--> statement-breakpoint
 ALTER TABLE "prompts" ADD COLUMN "country" text;--> statement-breakpoint

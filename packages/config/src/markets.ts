@@ -5,7 +5,7 @@ export interface Market {
 	language: string;
 }
 
-export const DEFAULT_MARKET: Market = { country: "GB", language: "en" };
+export const DEFAULT_MARKET: Market = { country: "US", language: "en" };
 
 interface Country {
 	code: string;
