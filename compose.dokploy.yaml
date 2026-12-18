@@ -2,7 +2,8 @@
 x-elmo-environment: &elmo-environment
   NODE_ENV: production
   DEPLOYMENT_MODE: local
-  DEFAULT_DELAY_HOURS: ${DEFAULT_DELAY_HOURS:-168}
+  DEFAULT_DELAY_HOURS: "336"
+  RUNS_PER_PROMPT: "3"
   APP_URL: https://grow.docwise.org
   DATABASE_URL: postgres://elmo:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@postgres:5432/elmo
   BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?Set BETTER_AUTH_SECRET}
